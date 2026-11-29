@@ -1,6 +1,6 @@
 # Simulateur de prêt
 
-Simulateur éducatif de prêt à taux fixe, en HTML, CSS et JavaScript natifs, sans dépendance ni serveur applicatif.
+Simulateur éducatif de prêt à taux fixe, en HTML, CSS et JavaScript natifs, sans dépendance ni serveur applicatif (projet académique)
 
 ## Fonctionnalités
 
