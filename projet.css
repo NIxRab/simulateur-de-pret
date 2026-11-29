@@ -1,5 +1,15 @@
-table, 
-th, td {
-    border: 1px solid black;
-   /*border-collapse : collapse;*/
-}
+:root{color-scheme:light;--ink:#172b3a;--muted:#526574;--accent:#075e69;--line:#dce5e9;--bg:#f2f6f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:40px 20px}
+header{margin-bottom:28px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0}h2{font-size:1.2rem;margin:0 0 16px}p{margin:10px 0;color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.13em;font-weight:700;color:var(--accent)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 18px #172b3a08}
+.fields,.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+label,span{display:block;font-weight:600}input{width:100%;padding:12px;border:1px solid #8496a0;border-radius:8px;font:inherit;color:inherit;margin:6px 0 16px}
+button{border:1px solid var(--accent);border-radius:8px;padding:10px 16px;background:var(--accent);color:white;font:inherit;cursor:pointer}button:hover{background:#06454d}button:focus-visible,input:focus-visible,.table-wrap:focus-visible{outline:3px solid #b65b00;outline-offset:3px}
+.summary>div{background:var(--bg);border-radius:10px;padding:16px}.summary strong{font-size:clamp(1.25rem,3vw,1.8rem);display:block;color:var(--accent);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.notice{font-size:.9rem;margin:18px 0}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.actions h2{margin:0}
+.table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 14px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#e6eff1}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f7fafb}
+#erreur{color:#a32121;font-weight:600}footer{text-align:center;padding:0 20px 24px;color:var(--muted);font-size:.85rem}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:480px){main{padding:24px 12px}.panel{padding:16px}}

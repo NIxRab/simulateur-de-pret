@@ -1,72 +1,44 @@
-# Simulateur de Prêt
+# Simulateur de prêt
 
-Un simulateur de prêt immobilier/consommation interactif en HTML/CSS/JavaScript pur. Calcule le tableau d'amortissement mensuel avec capital restant dû, intérêts et mensualités.
+Simulateur éducatif de prêt à taux fixe, en HTML, CSS et JavaScript natifs, sans dépendance ni serveur applicatif.
 
-## 🎯 Fonctionnalités
+## Fonctionnalités
 
-- **Calcul en temps réel** : Mise à jour immédiate du tableau à chaque modification
-- **Paramètres ajustables** :
-  - Montant du capital (€)
-  - Durée en années
-  - Taux annuel (%)
-- **Tableau d'amortissement détaillé** :
-  - Période (mois)
-  - Capital amorti
-  - Intérêts
-  - Capital restant dû
-  - Mensualité constante
-- **Gestion du taux 0%** : Calcul linéaire si taux = 0
-- **Interface responsive** : Fonctionnel sur mobile et desktop
+- Calcul instantané des mensualités, intérêts et total remboursé.
+- Tableau d'amortissement mensuel et export CSV compatible avec les tableurs francophones.
+- Validation des entrées, gestion du taux nul et arrondi au centime.
+- Interface responsive, libellés accessibles et réinitialisation.
+- Aucune donnée transmise à un serveur par le simulateur.
 
-## 🪁 Démo
+## Démarrage
 
-Pouverez `projet.html` dans votre navigateur.
+Ouvrir `index.html` dans un navigateur ou lancer `python -m http.server 8000` depuis le dépôt, puis ouvrir http://localhost:8000.
 
-Ou en ligne : https://NIxRab.github.io/simulateur-de-pret/ (si GitHub Pages activé)
+Démo GitHub Pages (si activée) : https://nixrab.github.io/simulateur-de-pret/
 
-## 📁 Structure
+## Calcul
 
-```
-simulateur-de-pret/
-├── projet.html    # Structure HTML + formulaire + tableau
-├── projet.css     # Styles minimaux (tableau)
-├── projet.js      # Logique de calcul d'amortissement
-└── README.md      # Ce fichier
-```
+Pour un capital C, un taux nominal mensuel r = taux annuel / 1200 et n = années × 12 :
 
-## 💡 Formulaire de calcul
+`M = C × r / (1 - (1 + r)^(-n))`
 
-La mensualité est calculée selon la formule standard :
+À taux nul, M = C / n. Les intérêts et le capital amorti sont calculés en centimes, avec ajustement de la dernière échéance. Pour des montants très faibles, les arrondis peuvent réduire le nombre d'échéances ou produire une dernière échéance plus importante.
 
-```
-mensualité = (C × t) / (1 - (1 + t)^(-n))
-```
+Limites : capital de 1 à 100 000 000 €, durée entière de 1 à 50 ans, taux nominal annuel de 0 à 100 %. Estimation hors assurance, frais, TAEG et variations de taux ; ce n'est pas une offre de crédit.
 
-Où :
-- **C** = Capital emprunté
-- **t** = Taux mensuel = Taux annuel / 100 / 12
-- **n** = Nombre total de mensualités = Années × 12
+## Organisation
 
-Pour un taux à 0% : `mensualité = Capital / (Années × 12)`
+- `index.html` : interface principale.
+- `projet.html` : redirection de l'ancienne adresse.
+- `projet.css` : styles.
+- `calcul.js` : moteur de calcul indépendant du DOM.
+- `projet.js` : interactions et export.
+- `tests/calcul.test.js` : tests unitaires.
 
-## 🛠️ Utilisation locale
+## Tests
 
-```bash
-# Cloner le repo
-git clone https://github.com/NIxRab/simulateur-de-pret.git
-cd simulateur-de-pret
+Avec Node.js 22 ou supérieur : `node --test`. Aucun paquet à installer.
 
-# Ouvrir dans le navigateur
-# Double-clic sur projet.html
-# Ou avec un serveur local :
-python -m http.server 8000
-# Puis http://localhost:8000
-```
+## Licence
 
-## 📝 Licence
-
-MIT — Libre d'utilisation, modification et distribution.
-
----
-
-*Projet éducatif pour comprendre l'amortissement de prêt.*
+Le README d'origine indique MIT. Voir le fichier LICENSE.
